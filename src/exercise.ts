@@ -30,7 +30,6 @@ export function parseUserConfig(input: string): Result<User> {
     if (
         typeof id !== 'string' ||
         typeof email !== 'string' ||
-        typeof role !== 'string' ||
         (role !== 'intern' && role !== 'mentor' && role !== 'admin')
     ) {
         return {ok: false, error: 'Invalid User Shape'};
@@ -69,10 +68,9 @@ export function parseUsersConfig(input: string): Result<User[]> {
         if (
             typeof id !== 'string' ||
             typeof email !== 'string' ||
-            typeof role !== 'string' ||
             (role !== 'intern' && role !== 'mentor' && role !== 'admin')
         ) {
-            return {ok: false, error: 'Invalid User Shape'};
+            return {ok: false, error: 'Invalid Users Shape'};
         }
 
         out.push({id, email, role});
